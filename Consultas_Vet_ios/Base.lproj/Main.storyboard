@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="4S0-gK-qzq">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="Consultas_Vet_ios" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Iniciar Sesion" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="71G-7y-Ojv">
+                                <rect key="frame" x="146" y="235" width="101" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Usuario" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="XAe-YA-jpt">
+                                <rect key="frame" x="67" y="337" width="59" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Contrasenia" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eUi-su-6ub">
+                                <rect key="frame" x="67" y="400" width="92" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Usuario" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="FZj-LO-8iQ">
+                                <rect key="frame" x="167" y="324" width="97" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="********" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="dwT-X8-hOq">
+                                <rect key="frame" x="167" y="387" width="97" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qmX-vC-djC">
+                                <rect key="frame" x="140" y="480" width="87" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Ingresar"/>
+                                <connections>
+                                    <segue destination="FUi-N7-DqT" kind="show" id="qxL-2v-F9B"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="PRl-dw-0FG"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1066.4122137404579" y="103.52112676056339"/>
+        </scene>
+        <!--Menu View Controller-->
+        <scene sceneID="z8B-Go-z8S">
+            <objects>
+                <viewController id="FUi-N7-DqT" customClass="MenuViewController" customModule="Consultas_Vet_ios" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="rz2-cm-C75">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="a4n-uW-mBx">
+                                <rect key="frame" x="0.0" y="88.999999999999986" width="393" height="695"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="9BP-sM-6iM">
+                                    <size key="itemSize" width="150" height="150"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="MenuCell" id="4Gn-9R-rMM" customClass="MenuCollectionViewCell" customModule="Consultas_Vet_ios" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="150" height="150"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="RoG-nK-jhc">
+                                            <rect key="frame" x="0.0" y="0.0" width="150" height="150"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mis pacientes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T3I-sF-oOH">
+                                                    <rect key="frame" x="8" y="121" width="134" height="21"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Kl3-4N-U5e">
+                                                    <rect key="frame" x="8" y="8" width="134" height="105"/>
+                                                </imageView>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="T3I-sF-oOH" firstAttribute="leading" secondItem="RoG-nK-jhc" secondAttribute="leading" constant="8" id="OKo-vu-3Rj"/>
+                                                <constraint firstItem="T3I-sF-oOH" firstAttribute="top" secondItem="Kl3-4N-U5e" secondAttribute="bottom" constant="8" id="XJJ-b9-bwX"/>
+                                                <constraint firstItem="Kl3-4N-U5e" firstAttribute="leading" secondItem="RoG-nK-jhc" secondAttribute="leading" constant="8" id="bXz-PU-mxl"/>
+                                                <constraint firstAttribute="bottom" secondItem="T3I-sF-oOH" secondAttribute="bottom" constant="8" id="goh-DJ-RU2"/>
+                                                <constraint firstAttribute="trailing" secondItem="T3I-sF-oOH" secondAttribute="trailing" constant="8" id="hHY-li-Qkz"/>
+                                                <constraint firstAttribute="trailing" secondItem="Kl3-4N-U5e" secondAttribute="trailing" constant="8" id="ixE-8Y-JvQ"/>
+                                                <constraint firstItem="Kl3-4N-U5e" firstAttribute="top" secondItem="RoG-nK-jhc" secondAttribute="top" constant="8" id="xws-Xn-BPC"/>
+                                                <constraint firstItem="T3I-sF-oOH" firstAttribute="top" secondItem="Kl3-4N-U5e" secondAttribute="bottom" constant="8" id="y1m-1F-A6y"/>
+                                            </constraints>
+                                        </collectionViewCellContentView>
+                                        <size key="customSize" width="150" height="150"/>
+                                        <connections>
+                                            <outlet property="iconoImageView" destination="Kl3-4N-U5e" id="2xX-Ut-rP1"/>
+                                            <outlet property="tituloLabel" destination="T3I-sF-oOH" id="cpj-Ge-0R6"/>
+                                            <segue destination="FUi-N7-DqT" kind="show" identifier="irPacientes" id="2sn-mx-CXs"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                                <connections>
+                                    <outlet property="dataSource" destination="FUi-N7-DqT" id="y8u-p3-vdX"/>
+                                    <outlet property="delegate" destination="FUi-N7-DqT" id="s16-sY-GJG"/>
+                                </connections>
+                            </collectionView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Bienvenido, Dr." lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="L5N-sq-BdJ">
+                                <rect key="frame" x="102" y="52" width="188" height="29"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="ynf-Y5-Lcq"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="L5N-sq-BdJ" firstAttribute="top" secondItem="rz2-cm-C75" secondAttribute="top" constant="40" id="14C-po-2Ij"/>
+                            <constraint firstItem="a4n-uW-mBx" firstAttribute="top" secondItem="L5N-sq-BdJ" secondAttribute="bottom" constant="20" id="8AB-pE-h66"/>
+                            <constraint firstItem="ynf-Y5-Lcq" firstAttribute="bottom" secondItem="a4n-uW-mBx" secondAttribute="bottom" id="B2O-Ci-dUS"/>
+                            <constraint firstItem="a4n-uW-mBx" firstAttribute="leading" secondItem="ynf-Y5-Lcq" secondAttribute="leading" id="IpA-jk-LCr"/>
+                            <constraint firstItem="a4n-uW-mBx" firstAttribute="top" secondItem="L5N-sq-BdJ" secondAttribute="bottom" constant="20" id="J7Z-rK-ZbZ"/>
+                            <constraint firstItem="ynf-Y5-Lcq" firstAttribute="bottom" secondItem="a4n-uW-mBx" secondAttribute="bottom" id="OjA-Wi-G39"/>
+                            <constraint firstItem="ynf-Y5-Lcq" firstAttribute="trailing" secondItem="a4n-uW-mBx" secondAttribute="trailing" id="aRb-TM-fyx"/>
+                            <constraint firstAttribute="trailing" secondItem="L5N-sq-BdJ" secondAttribute="trailing" id="cb3-bC-x4v"/>
+                            <constraint firstItem="L5N-sq-BdJ" firstAttribute="leading" secondItem="rz2-cm-C75" secondAttribute="leading" id="nGI-QQ-ntQ"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="mcP-1g-veW"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="3EB-Iw-JSa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1929.0076335877861" y="103.52112676056339"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="fRl-89-5aH">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="4S0-gK-qzq" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="2zs-g0-GsD">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="004-hG-IPA"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="O7r-b9-aoa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="139.69465648854961" y="103.52112676056339"/>
+        </scene>
+    </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
