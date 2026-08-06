@@ -29,12 +29,31 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
             celda.iconoImageView.image = UIImage(named: "pacientes")
         } else if indexPath.row == 1 {
             celda.tituloLabel.text = "Diccionario"
-            // celda.iconoImageView.image = UIImage(named: "icono_libro")
+            celda.iconoImageView.image = UIImage(named: "diccionario")
+        } else if indexPath.row == 2{
+            celda.tituloLabel.text = "Buscar"
+            celda.iconoImageView.image = UIImage(named: "lupa")
         } else {
-            // Evitamos que las celdas 2 y 3 queden vacías y den error
-            celda.tituloLabel.text = "Próximamente"
+            celda.tituloLabel.text = "Proximanente"
+            celda.iconoImageView.image = UIImage(named: "obrero")
         }
             
         return celda
+    }
+    
+    // 3. Función para detectar y controlar los clics
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
+        // indexPath.row nos dice qué número de celda tocó el usuario (0, 1, 2 o 3)
+        if indexPath.row == 0 {
+            // Si tocó la primera opción (Mis Pacientes), activamos el viaje manual
+            performSegue(withIdentifier: "irAMisPacientes", sender: self)
+        } else if indexPath.row == 1 {
+            print("Tocaste Diccionario - Pantalla en construcción")
+        } else if indexPath.row == 2 {
+            print("Tocaste Buscar - Pantalla en construcción")
+        } else {
+            print("Tocaste Próximamente - Pantalla en construcción")
+        }
     }
 }

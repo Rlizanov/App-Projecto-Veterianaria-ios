@@ -77,8 +77,9 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="a4n-uW-mBx">
-                                <rect key="frame" x="0.0" y="89" width="393" height="695"/>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="a4n-uW-mBx">
+                                <rect key="frame" x="8" y="172" width="377" height="639"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="9BP-sM-6iM">
                                     <size key="itemSize" width="150" height="150"/>
@@ -94,32 +95,23 @@
                                             <rect key="frame" x="0.0" y="0.0" width="150" height="150"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mis pacientes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T3I-sF-oOH">
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Mis pacientes" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T3I-sF-oOH">
                                                     <rect key="frame" x="8" y="121" width="134" height="21"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                     <nil key="textColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Kl3-4N-U5e">
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kl3-4N-U5e">
                                                     <rect key="frame" x="8" y="8" width="134" height="105"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                 </imageView>
                                             </subviews>
-                                            <constraints>
-                                                <constraint firstItem="T3I-sF-oOH" firstAttribute="leading" secondItem="RoG-nK-jhc" secondAttribute="leading" constant="8" id="OKo-vu-3Rj"/>
-                                                <constraint firstItem="T3I-sF-oOH" firstAttribute="top" secondItem="Kl3-4N-U5e" secondAttribute="bottom" constant="8" id="XJJ-b9-bwX"/>
-                                                <constraint firstItem="Kl3-4N-U5e" firstAttribute="leading" secondItem="RoG-nK-jhc" secondAttribute="leading" constant="8" id="bXz-PU-mxl"/>
-                                                <constraint firstAttribute="bottom" secondItem="T3I-sF-oOH" secondAttribute="bottom" constant="8" id="goh-DJ-RU2"/>
-                                                <constraint firstAttribute="trailing" secondItem="T3I-sF-oOH" secondAttribute="trailing" constant="8" id="hHY-li-Qkz"/>
-                                                <constraint firstAttribute="trailing" secondItem="Kl3-4N-U5e" secondAttribute="trailing" constant="8" id="ixE-8Y-JvQ"/>
-                                                <constraint firstItem="Kl3-4N-U5e" firstAttribute="top" secondItem="RoG-nK-jhc" secondAttribute="top" constant="8" id="xws-Xn-BPC"/>
-                                                <constraint firstItem="T3I-sF-oOH" firstAttribute="top" secondItem="Kl3-4N-U5e" secondAttribute="bottom" constant="8" id="y1m-1F-A6y"/>
-                                            </constraints>
                                         </collectionViewCellContentView>
                                         <size key="customSize" width="150" height="150"/>
                                         <connections>
                                             <outlet property="iconoImageView" destination="Kl3-4N-U5e" id="2xX-Ut-rP1"/>
                                             <outlet property="tituloLabel" destination="T3I-sF-oOH" id="cpj-Ge-0R6"/>
-                                            <segue destination="mKS-AS-SUv" kind="show" id="7xX-pv-OdD"/>
                                         </connections>
                                     </collectionViewCell>
                                 </cells>
@@ -128,28 +120,21 @@
                                     <outlet property="delegate" destination="FUi-N7-DqT" id="s16-sY-GJG"/>
                                 </connections>
                             </collectionView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Bienvenido, Dr." lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="L5N-sq-BdJ">
-                                <rect key="frame" x="102" y="52" width="188" height="29"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Bienvenido, Dr." lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="L5N-sq-BdJ">
+                                <rect key="frame" x="118" y="79" width="156" height="39"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="ynf-Y5-Lcq"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="L5N-sq-BdJ" firstAttribute="top" secondItem="rz2-cm-C75" secondAttribute="top" constant="40" id="14C-po-2Ij"/>
-                            <constraint firstItem="a4n-uW-mBx" firstAttribute="top" secondItem="L5N-sq-BdJ" secondAttribute="bottom" constant="20" id="8AB-pE-h66"/>
-                            <constraint firstItem="ynf-Y5-Lcq" firstAttribute="bottom" secondItem="a4n-uW-mBx" secondAttribute="bottom" id="B2O-Ci-dUS"/>
-                            <constraint firstItem="a4n-uW-mBx" firstAttribute="leading" secondItem="ynf-Y5-Lcq" secondAttribute="leading" id="IpA-jk-LCr"/>
-                            <constraint firstItem="a4n-uW-mBx" firstAttribute="top" secondItem="L5N-sq-BdJ" secondAttribute="bottom" constant="20" id="J7Z-rK-ZbZ"/>
-                            <constraint firstItem="ynf-Y5-Lcq" firstAttribute="bottom" secondItem="a4n-uW-mBx" secondAttribute="bottom" id="OjA-Wi-G39"/>
-                            <constraint firstItem="ynf-Y5-Lcq" firstAttribute="trailing" secondItem="a4n-uW-mBx" secondAttribute="trailing" id="aRb-TM-fyx"/>
-                            <constraint firstAttribute="trailing" secondItem="L5N-sq-BdJ" secondAttribute="trailing" id="cb3-bC-x4v"/>
-                            <constraint firstItem="L5N-sq-BdJ" firstAttribute="leading" secondItem="rz2-cm-C75" secondAttribute="leading" id="nGI-QQ-ntQ"/>
-                        </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="mcP-1g-veW"/>
+                    <connections>
+                        <segue destination="mKS-AS-SUv" kind="show" identifier="irAMisPacientes" id="qYf-oI-ywg"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="3EB-Iw-JSa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -158,16 +143,16 @@
         <!--Mis pacientes-->
         <scene sceneID="SL1-dU-Rt5">
             <objects>
-                <viewController id="mKS-AS-SUv" sceneMemberID="viewController">
+                <viewController id="mKS-AS-SUv" customClass="ListaPacientesViewController" customModule="Consultas_Vet_ios" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="gFb-4O-Kle">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" ambiguous="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="CIK-pD-Luz">
-                                <rect key="frame" x="0.0" y="226" width="393" height="558"/>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="CIK-pD-Luz">
+                                <rect key="frame" x="0.0" y="172" width="393" height="612"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" textLabel="dxc-v1-Tyh" detailTextLabel="FKC-BV-Xox" style="IBUITableViewCellStyleSubtitle" id="uEn-sS-g6J" customClass="celda">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="celda" textLabel="dxc-v1-Tyh" detailTextLabel="FKC-BV-Xox" style="IBUITableViewCellStyleSubtitle" id="uEn-sS-g6J" customClass="celda">
                                         <rect key="frame" x="0.0" y="50" width="393" height="51"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="uEn-sS-g6J" id="N0o-RC-n0X">
@@ -200,18 +185,76 @@
                             <constraint firstItem="R7v-Ec-IHa" firstAttribute="trailing" secondItem="CIK-pD-Luz" secondAttribute="trailing" id="K3O-zk-hfD"/>
                             <constraint firstItem="R7v-Ec-IHa" firstAttribute="bottom" secondItem="CIK-pD-Luz" secondAttribute="bottom" id="KNw-0j-iFg"/>
                             <constraint firstItem="CIK-pD-Luz" firstAttribute="leading" secondItem="R7v-Ec-IHa" secondAttribute="leading" id="QGH-Sk-rou"/>
+                            <constraint firstItem="CIK-pD-Luz" firstAttribute="top" secondItem="R7v-Ec-IHa" secondAttribute="top" id="g7a-VA-Qfd"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Mis pacientes" id="lRL-jF-0vy">
                         <centerItemGroups>
                             <barButtonItemGroup customizationDisposition="fixed" id="viP-Sl-pjf"/>
                         </centerItemGroups>
-                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="LmG-pC-01E"/>
+                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="LmG-pC-01E">
+                            <connections>
+                                <segue destination="tvJ-MI-nCb" kind="show" id="o4W-12-Kt5"/>
+                            </connections>
+                        </barButtonItem>
                     </navigationItem>
+                    <connections>
+                        <outlet property="tablaPacientes" destination="CIK-pD-Luz" id="cMU-el-un5"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="jR3-q6-h4r" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2888" y="79"/>
+        </scene>
+        <!--Nueva Reserva View Controller-->
+        <scene sceneID="DjA-QV-cSM">
+            <objects>
+                <viewController id="tvJ-MI-nCb" customClass="NuevaReservaViewController" customModule="Consultas_Vet_ios" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="m6e-cY-pNv">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Nombre de la mascota" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="ykY-bw-q2p">
+                                <rect key="frame" x="114" y="223" width="173" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Nombre del dueño" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="N6p-ME-Y4I">
+                                <rect key="frame" x="128" y="299" width="159" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Motivo de la cita" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="vDa-B1-nOy">
+                                <rect key="frame" x="128" y="376" width="173" height="34"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="AxO-XM-TRP">
+                                <rect key="frame" x="119" y="526" width="156" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Guardar Paciente"/>
+                                <connections>
+                                    <action selector="btnGuardarTocado:" destination="tvJ-MI-nCb" eventType="touchUpInside" id="gIs-Ph-1xr"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="zdm-c6-VZh"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="Rps-0E-agT"/>
+                    <connections>
+                        <outlet property="txtMotivoCita" destination="vDa-B1-nOy" id="fi5-JQ-kVP"/>
+                        <outlet property="txtNombreDueno" destination="N6p-ME-Y4I" id="8dO-RB-Ysr"/>
+                        <outlet property="txtNombreMascota" destination="ykY-bw-q2p" id="xTh-P0-Izb"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9Dd-DR-7tm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3806.8702290076335" y="59.859154929577471"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="fRl-89-5aH">
