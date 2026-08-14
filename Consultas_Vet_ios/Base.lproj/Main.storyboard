@@ -49,7 +49,7 @@
                                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="W3p-o9-vPC">
                                                         <rect key="frame" x="0.0" y="88" width="353" height="59.333333333333343"/>
                                                         <subviews>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Usuario" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a8L-V6-mPw">
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Correo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="a8L-V6-mPw">
                                                                 <rect key="frame" x="0.0" y="0.0" width="353" height="20.333333333333332"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                                 <nil key="textColor"/>
@@ -98,7 +98,7 @@
                                                         <state key="normal" title="Button"/>
                                                         <buttonConfiguration key="configuration" style="filled" title="Ingresar"/>
                                                         <connections>
-                                                            <segue destination="FUi-N7-DqT" kind="show" id="kqD-xu-SdC"/>
+                                                            <action selector="btnIngresar:" destination="BYZ-38-t0r" eventType="touchUpInside" id="VMb-6D-df5"/>
                                                         </connections>
                                                     </button>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="EjV-Bm-Xlo">
@@ -249,6 +249,11 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="PRl-dw-0FG"/>
+                    <connections>
+                        <outlet property="txtCorreo" destination="zyw-Ge-HZi" id="4wk-YU-rH9"/>
+                        <outlet property="txtPassword" destination="8Jp-uP-r2Q" id="d7i-vg-FE3"/>
+                        <segue destination="FUi-N7-DqT" kind="show" identifier="irAlMenu" id="lEh-wu-3uB"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
@@ -343,6 +348,9 @@
                                                 <rect key="frame" x="0.0" y="253.00000000000003" width="353" height="34.333333333333343"/>
                                                 <state key="normal" title="Button"/>
                                                 <buttonConfiguration key="configuration" style="filled" title="REGISTRAR"/>
+                                                <connections>
+                                                    <action selector="btnRegistrarUsuario:" destination="5AJ-X7-5j9" eventType="touchUpInside" id="4r1-ss-EDZ"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                     </stackView>
@@ -360,6 +368,14 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" title="Registro de usuarios" id="8gY-fv-JBe"/>
+                    <connections>
+                        <outlet property="txtCmvp" destination="oC2-6x-HfR" id="2dk-7r-ITg"/>
+                        <outlet property="txtEmail" destination="Stk-ON-CMj" id="PaZ-hQ-GB7"/>
+                        <outlet property="txtNombres" destination="EfF-xr-g8P" id="cwO-EO-P4X"/>
+                        <outlet property="txtPassword" destination="Xp7-5n-iaM" id="jf4-LI-7Zh"/>
+                        <outlet property="txtRepetirPassword" destination="8qA-pf-6sa" id="Dp6-fO-6Y0"/>
+                        <outlet property="txtTelefono" destination="93j-bQ-Rx2" id="7WZ-9M-5Vg"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Kyw-uj-dYB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -430,6 +446,8 @@
                     <navigationItem key="navigationItem" id="mcP-1g-veW"/>
                     <connections>
                         <segue destination="mKS-AS-SUv" kind="show" identifier="irAMisPacientes" id="qYf-oI-ywg"/>
+                        <segue destination="sMX-0L-2BP" kind="show" identifier="irAMiPerfil" id="q8j-Mo-tAk"/>
+                        <segue destination="tvJ-MI-nCb" kind="show" identifier="irRegistrarMascota" id="5Yy-NK-xw3"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="3EB-Iw-JSa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -490,7 +508,7 @@
                         </centerItemGroups>
                         <barButtonItem key="rightBarButtonItem" systemItem="add" id="LmG-pC-01E">
                             <connections>
-                                <segue destination="tvJ-MI-nCb" kind="show" id="o4W-12-Kt5"/>
+                                <segue destination="tvJ-MI-nCb" kind="show" identifier="irRegistrarMascota" id="o4W-12-Kt5"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -500,7 +518,91 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="jR3-q6-h4r" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2888" y="79"/>
+            <point key="canvasLocation" x="2950" y="104"/>
+        </scene>
+        <!--Mi perfil-->
+        <scene sceneID="bmX-GF-JOR">
+            <objects>
+                <viewController id="sMX-0L-2BP" customClass="SalirVC" customModule="Consultas_Vet_ios" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="wYo-KA-Gs5">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="yo6-BS-0sQ">
+                                <rect key="frame" x="20" y="191.99999999999997" width="353" height="322.33333333333326"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nombres y Apellidos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fqN-tS-hlP">
+                                        <rect key="frame" x="0.0" y="0.0" width="353" height="20.333333333333332"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" enabled="NO" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="CzE-Iq-fnI">
+                                        <rect key="frame" x="0.0" y="35.333333333333343" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Correo electrónico" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vV9-gu-0V8">
+                                        <rect key="frame" x="0.0" y="84.333333333333314" width="353" height="20.333333333333329"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" enabled="NO" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="I2k-CF-3LH">
+                                        <rect key="frame" x="0.0" y="119.66666666666669" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Número de Colegiatura (CMVP)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1jP-VL-9WW">
+                                        <rect key="frame" x="0.0" y="168.66666666666669" width="353" height="20.333333333333343"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" enabled="NO" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="3JJ-0f-LDV">
+                                        <rect key="frame" x="0.0" y="204" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Teléfono de contacto" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mZk-xL-Sji">
+                                        <rect key="frame" x="0.0" y="253.00000000000003" width="353" height="20.333333333333343"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" enabled="NO" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="d6H-NA-Ik7">
+                                        <rect key="frame" x="0.0" y="288.33333333333331" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <textInputTraits key="textInputTraits"/>
+                                    </textField>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9qZ-p7-bQV">
+                                <rect key="frame" x="34" y="592" width="302" height="34"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" image="power" catalog="system" title="Cerrar Sesion">
+                                    <color key="baseBackgroundColor" systemColor="systemRedColor"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="btnCerrarSesion:" destination="sMX-0L-2BP" eventType="touchUpInside" id="x3T-Av-WNQ"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Ch4-30-KGU"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="9qZ-p7-bQV" firstAttribute="leading" secondItem="Ch4-30-KGU" secondAttribute="leading" constant="20" id="Gbw-j1-pYo"/>
+                            <constraint firstItem="yo6-BS-0sQ" firstAttribute="leading" secondItem="Ch4-30-KGU" secondAttribute="leading" constant="20" id="NXT-bS-IQT"/>
+                            <constraint firstItem="yo6-BS-0sQ" firstAttribute="top" secondItem="Ch4-30-KGU" secondAttribute="top" constant="20" id="jzM-C4-3Kh"/>
+                            <constraint firstItem="Ch4-30-KGU" firstAttribute="trailing" secondItem="yo6-BS-0sQ" secondAttribute="trailing" constant="20" id="m6w-yP-ZG3"/>
+                            <constraint firstItem="9qZ-p7-bQV" firstAttribute="top" secondItem="yo6-BS-0sQ" secondAttribute="bottom" constant="8" symbolic="YES" id="wBR-Yg-WFI"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" title="Mi perfil" id="1sJ-Em-FHj"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Fx6-yV-CaO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1945.8015267175572" y="880.98591549295782"/>
         </scene>
         <!--Registrar paciente-->
         <scene sceneID="DjA-QV-cSM">
@@ -556,7 +658,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9Dd-DR-7tm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3806.8702290076335" y="59.859154929577471"/>
+            <point key="canvasLocation" x="3607" y="-566"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="fRl-89-5aH">
@@ -577,10 +679,14 @@
             <point key="canvasLocation" x="139.69465648854961" y="103.52112676056339"/>
         </scene>
     </scenes>
+    <inferredMetricsTieBreakers>
+        <segue reference="5Yy-NK-xw3"/>
+    </inferredMetricsTieBreakers>
     <resources>
         <image name="icon-apple" width="32" height="32"/>
         <image name="icon-facebook" width="32" height="32"/>
         <image name="icon-google" width="32" height="32"/>
+        <image name="power" catalog="system" width="127" height="128"/>
         <systemColor name="groupTableViewBackgroundColor">
             <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
@@ -588,7 +694,10 @@
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray3Color">
-            <color red="0.7803921568627451" green="0.7803921568627451" blue="0.80000000000000004" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.78039215689999997" green="0.78039215689999997" blue="0.80000000000000004" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>

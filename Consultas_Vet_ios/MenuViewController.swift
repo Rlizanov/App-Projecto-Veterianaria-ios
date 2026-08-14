@@ -14,7 +14,7 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
         
     // 1. ¿Cuántos botones tendrá tu menú?
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return 4 // Por ejemplo: Pacientes, Diccionario, Sala Espera, Nube
+        return 6
     }
         
     // 2. ¿Qué va a mostrar cada botón?
@@ -28,15 +28,22 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
             celda.tituloLabel.text = "Mis Pacientes"
             celda.iconoImageView.image = UIImage(named: "pacientes")
         } else if indexPath.row == 1 {
-            celda.tituloLabel.text = "Diccionario"
-            celda.iconoImageView.image = UIImage(named: "diccionario")
+            celda.tituloLabel.text = "Registrar"
+            celda.iconoImageView.image = UIImage(named: "agregar-archivo")
         } else if indexPath.row == 2{
-            celda.tituloLabel.text = "Buscar"
-            celda.iconoImageView.image = UIImage(named: "lupa")
-        } else {
-            celda.tituloLabel.text = "Proximanente"
-            celda.iconoImageView.image = UIImage(named: "obrero")
+            celda.tituloLabel.text = "Mis citas"
+            celda.iconoImageView.image = UIImage(named: "calendario")
+        } else if indexPath.row == 3{
+            celda.tituloLabel.text = "Buscar Paciente"
+            celda.iconoImageView.image = UIImage(named: "buscar")
+        } else if indexPath.row == 4{
+            celda.tituloLabel.text = "Diccionario"
+            celda.iconoImageView.image = UIImage(named: "libro")
+        }else {
+            celda.tituloLabel.text = "Mi Perfil"
+            celda.iconoImageView.image = UIImage(named: "usuario")
         }
+        
             
         return celda
     }
@@ -46,14 +53,18 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
         
         // indexPath.row nos dice qué número de celda tocó el usuario (0, 1, 2 o 3)
         if indexPath.row == 0 {
-            // Si tocó la primera opción (Mis Pacientes), activamos el viaje manual
             performSegue(withIdentifier: "irAMisPacientes", sender: self)
         } else if indexPath.row == 1 {
-            print("Tocaste Diccionario - Pantalla en construcción")
+            print("Registrar")
+            performSegue(withIdentifier: "irRegistrarMascota", sender: self)
         } else if indexPath.row == 2 {
-            print("Tocaste Buscar - Pantalla en construcción")
+            print("Diccionario")
+        } else if indexPath.row == 3 {
+            print("Buscar paciente")
+        } else if indexPath.row == 4 {
+            print("Mis citas")
         } else {
-            print("Tocaste Próximamente - Pantalla en construcción")
+            performSegue(withIdentifier: "irAMiPerfil", sender: self)
         }
     }
 }
