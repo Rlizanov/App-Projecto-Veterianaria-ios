@@ -7,12 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B71C1B1C30315A0400520333 /* RegistroMascotaContainerVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B1B30315A0400520333 /* RegistroMascotaContainerVC.swift */; };
+		B71C1B1E30315A2D00520333 /* DuenoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B1D30315A2D00520333 /* DuenoVC.swift */; };
+		B71C1B2030315A3F00520333 /* MascotaVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B1F30315A3F00520333 /* MascotaVC.swift */; };
+		B71C1B2230315A5000520333 /* DatosMedicosVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B2130315A5000520333 /* DatosMedicosVC.swift */; };
+		B71C1B2430315AF000520333 /* RegistroPacienteData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B2330315AE800520333 /* RegistroPacienteData.swift */; };
 		B7A8E827302D700E00C4F7B9 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = B7A8E826302D700E00C4F7B9 /* FirebaseAuth */; };
 		B7A8E829302D700E00C4F7B9 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = B7A8E828302D700E00C4F7B9 /* FirebaseCore */; };
 		B7A8E82B302D700E00C4F7B9 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = B7A8E82A302D700E00C4F7B9 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B71C1B1B30315A0400520333 /* RegistroMascotaContainerVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistroMascotaContainerVC.swift; sourceTree = "<group>"; };
+		B71C1B1D30315A2D00520333 /* DuenoVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuenoVC.swift; sourceTree = "<group>"; };
+		B71C1B1F30315A3F00520333 /* MascotaVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotaVC.swift; sourceTree = "<group>"; };
+		B71C1B2130315A5000520333 /* DatosMedicosVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatosMedicosVC.swift; sourceTree = "<group>"; };
+		B71C1B2330315AE800520333 /* RegistroPacienteData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistroPacienteData.swift; sourceTree = "<group>"; };
 		B7FACDE7302175C50095D120 /* Consultas_Vet_ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Consultas_Vet_ios.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -51,9 +61,30 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		B71C1B2530315BF700520333 /* RegistroPaciente */ = {
+			isa = PBXGroup;
+			children = (
+				B71C1B1B30315A0400520333 /* RegistroMascotaContainerVC.swift */,
+				B71C1B1F30315A3F00520333 /* MascotaVC.swift */,
+				B71C1B2130315A5000520333 /* DatosMedicosVC.swift */,
+				B71C1B1D30315A2D00520333 /* DuenoVC.swift */,
+			);
+			path = RegistroPaciente;
+			sourceTree = "<group>";
+		};
+		B71C1B2630315BFF00520333 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B71C1B2330315AE800520333 /* RegistroPacienteData.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
 		B7FACDDE302175C50095D120 = {
 			isa = PBXGroup;
 			children = (
+				B71C1B2630315BFF00520333 /* Models */,
+				B71C1B2530315BF700520333 /* RegistroPaciente */,
 				B7FACDE9302175C50095D120 /* Consultas_Vet_ios */,
 				B7FACDE8302175C50095D120 /* Products */,
 			);
@@ -147,6 +178,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B71C1B1E30315A2D00520333 /* DuenoVC.swift in Sources */,
+				B71C1B2430315AF000520333 /* RegistroPacienteData.swift in Sources */,
+				B71C1B2030315A3F00520333 /* MascotaVC.swift in Sources */,
+				B71C1B2230315A5000520333 /* DatosMedicosVC.swift in Sources */,
+				B71C1B1C30315A0400520333 /* RegistroMascotaContainerVC.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

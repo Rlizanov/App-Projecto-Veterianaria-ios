@@ -28,7 +28,7 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
             celda.tituloLabel.text = "Mis Pacientes"
             celda.iconoImageView.image = UIImage(named: "pacientes")
         } else if indexPath.row == 1 {
-            celda.tituloLabel.text = "Registrar"
+            celda.tituloLabel.text = "Registrar citas"
             celda.iconoImageView.image = UIImage(named: "agregar-archivo")
         } else if indexPath.row == 2{
             celda.tituloLabel.text = "Mis citas"
@@ -53,16 +53,18 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
         
         // indexPath.row nos dice qué número de celda tocó el usuario (0, 1, 2 o 3)
         if indexPath.row == 0 {
+            print("Mis pacientes")
             performSegue(withIdentifier: "irAMisPacientes", sender: self)
         } else if indexPath.row == 1 {
-            print("Registrar")
+            print("Registrar paciente")
             performSegue(withIdentifier: "irRegistrarMascota", sender: self)
         } else if indexPath.row == 2 {
-            print("Diccionario")
+            print("Mis citas")
         } else if indexPath.row == 3 {
             print("Buscar paciente")
         } else if indexPath.row == 4 {
-            print("Mis citas")
+            print("Diccionario")
+            performSegue(withIdentifier: "irDiccionario", sender: self)
         } else {
             performSegue(withIdentifier: "irAMiPerfil", sender: self)
         }

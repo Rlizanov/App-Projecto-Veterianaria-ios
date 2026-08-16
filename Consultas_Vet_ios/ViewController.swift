@@ -12,7 +12,13 @@ class ViewController: UIViewController {
         // Aseguramos que la contraseña se oculte con asteriscos
         txtPassword.isSecureTextEntry = true
     }
-
+    
+    override func viewWillAppear(_ animated: Bool) {
+            super.viewWillAppear(animated)
+   
+            txtPassword.text = ""    
+    
+        }
     
     @IBAction func btnIngresar(_ sender: UIButton) {
         

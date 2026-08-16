@@ -1,5 +1,3 @@
-
-
 import UIKit
 import CoreData
 
@@ -9,42 +7,35 @@ class ListaPacientesViewController: UIViewController {
     
     var listaPacientes = [Reserva]()
     
-    // 2. Referencia al contexto de Core Data
-        let contexto = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
-    
+    let contexto = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
     
     override func viewDidLoad() {
         super.viewDidLoad()
 
         tablaPacientes.delegate = self
         tablaPacientes.dataSource = self
+        
+        // Estilo general para la tabla
+        tablaPacientes.backgroundColor = UIColor.systemGroupedBackground
+        tablaPacientes.separatorStyle = .singleLine
     }
     
     override func viewWillAppear(_ animated: Bool) {
-            super.viewWillAppear(animated)
-            
-            // Ejecutamos la lectura cada vez que la pantalla está a punto de aparecer
-            leerPacientes()
-        }
+        super.viewWillAppear(animated)
+        leerPacientes()
+    }
     
     func leerPacientes() {
-            let solicitud: NSFetchRequest<Reserva> = Reserva.fetchRequest()
-            
-            do {
-                // Extraemos los datos y los guardamos en nuestro arreglo
-                listaPacientes = try contexto.fetch(solicitud)
-                
-                print("Mascotas recuperadas de Core Data: \(listaPacientes.count)")
-                
-                
-                // Le pedimos a la tabla que se actualice visualmente
-                tablaPacientes.reloadData()
-            } catch {
-                print("Error al leer los pacientes: \(error.localizedDescription)")
-            }
+        let solicitud: NSFetchRequest<Reserva> = Reserva.fetchRequest()
+        
+        do {
+            listaPacientes = try contexto.fetch(solicitud)
+            print("Mascotas recuperadas de Core Data: \(listaPacientes.count)")
+            tablaPacientes.reloadData()
+        } catch {
+            print("Error al leer los pacientes: \(error.localizedDescription)")
         }
- 
-
+    }
 }
 
 extension ListaPacientesViewController: UITableViewDelegate, UITableViewDataSource {
@@ -54,14 +45,26 @@ extension ListaPacientesViewController: UITableViewDelegate, UITableViewDataSour
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let celda = tablaPacientes.dequeueReusableCell(withIdentifier: "celda", for: indexPath)
+        // Usamos la celda por defecto con identificador "celda"
+        let celda = tableView.dequeueReusableCell(withIdentifier: "celda", for: indexPath)
         
-        // Obtenemos el paciente de la fila actual
         let paciente = listaPacientes[indexPath.row]
         
-        // Mostramos el nombre de la mascota y el motivo de la cita
-        celda.textLabel?.text = paciente.nombreMascota
-        celda.detailTextLabel?.text = "Dueño: \(paciente.nombreDueno ?? "") | Motivo: \(paciente.motivoCita ?? "")"
+        // Asignación de datos
+        celda.textLabel?.text = paciente.nombreMascota ?? "Sin nombre"
+        celda.detailTextLabel?.text = "Dueño: \(paciente.nombreDueno ?? "No registrado") | Motivo: \(paciente.motivoCita ?? "Ninguno")"
+        
+        // --- ESTILOS VISUALES ---
+        // 1. Título principal (Nombre de la Mascota) destacado
+        celda.textLabel?.font = UIFont.boldSystemFont(ofSize: 17)
+        celda.textLabel?.textColor = UIColor.systemIndigo
+        
+        // 2. Subtítulo (Dueño y Motivo) sutil y legible
+        celda.detailTextLabel?.font = UIFont.systemFont(ofSize: 13)
+        celda.detailTextLabel?.textColor = UIColor.darkGray
+        
+        // 3. Fondo limpio para la celda
+        celda.backgroundColor = UIColor.secondarySystemGroupedBackground
         
         return celda
     }
