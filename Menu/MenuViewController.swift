@@ -25,7 +25,7 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
             
         // Configuramos el contenido dependiendo del número de celda
         if indexPath.row == 0 {
-            celda.tituloLabel.text = "Mis Pacientes"
+            celda.tituloLabel.text = "Registrar Mascota"
             celda.iconoImageView.image = UIImage(named: "pacientes")
         } else if indexPath.row == 1 {
             celda.tituloLabel.text = "Registrar citas"
@@ -34,7 +34,7 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
             celda.tituloLabel.text = "Mis citas"
             celda.iconoImageView.image = UIImage(named: "calendario")
         } else if indexPath.row == 3{
-            celda.tituloLabel.text = "Buscar Paciente"
+            celda.tituloLabel.text = "Buscar Mascota"
             celda.iconoImageView.image = UIImage(named: "buscar")
         } else if indexPath.row == 4{
             celda.tituloLabel.text = "Diccionario"
@@ -53,15 +53,17 @@ extension MenuViewController: UICollectionViewDataSource, UICollectionViewDelega
         
         // indexPath.row nos dice qué número de celda tocó el usuario (0, 1, 2 o 3)
         if indexPath.row == 0 {
-            print("Mis pacientes")
-            performSegue(withIdentifier: "irAMisPacientes", sender: self)
-        } else if indexPath.row == 1 {
-            print("Registrar paciente")
+            print("Registrar Macota")
             performSegue(withIdentifier: "irRegistrarMascota", sender: self)
+        } else if indexPath.row == 1 {
+            print("Registrar Cita")
+            performSegue(withIdentifier: "irRegistrarCita", sender: self)
         } else if indexPath.row == 2 {
             print("Mis citas")
+            performSegue(withIdentifier: "irListaCitas", sender: self)
         } else if indexPath.row == 3 {
-            print("Buscar paciente")
+            print("Buscar Mascota")
+            performSegue(withIdentifier: "irListadoMacotas", sender: self)
         } else if indexPath.row == 4 {
             print("Diccionario")
             performSegue(withIdentifier: "irDiccionario", sender: self)

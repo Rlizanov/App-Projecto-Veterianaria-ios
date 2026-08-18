@@ -1,4 +1,6 @@
 import Foundation
+import FirebaseFirestore
+
 
 class RegistroPacienteData {
     // Dueño
@@ -12,7 +14,7 @@ class RegistroPacienteData {
     var especie: String = ""
     var raza: String = ""
     var sexo: String = ""
-    var fechaNacimiento: Date?
+    var fechaNacimiento: String = "" // Cambiado a String para facilitar el guardado inicial
     var peso: Double = 0
     var esterilizado: Bool = false
     
@@ -20,4 +22,25 @@ class RegistroPacienteData {
     var alergias: String = ""
     var enfermedadesPreexistentes: String = ""
     var observaciones: String = ""
+    
+    // Función estrella: Convierte la clase en un diccionario para Firebase
+    func generarDiccionarioParaFirebase() -> [String: Any] {
+        return [
+            "nombreDueno": nombreDueno,
+            "telefono": telefono,
+            "correo": correo,
+            "direccion": direccion,
+            "nombreMascota": nombreMascota,
+            "especie": especie,
+            "raza": raza,
+            "sexo": sexo,
+            "fechaNacimiento": fechaNacimiento,
+            "peso": peso,
+            "esterilizado": esterilizado,
+            "alergias": alergias,
+            "enfermedadesPreexistentes": enfermedadesPreexistentes,
+            "observaciones": observaciones,
+            "fechaRegistro": FieldValue.serverTimestamp() // Opcional: marca de tiempo de Firebase
+        ]
+    }
 }

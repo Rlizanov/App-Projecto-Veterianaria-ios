@@ -14,7 +14,7 @@ class MascotaVC: UIViewController {
     
     @IBAction func siguienteTapped(_ sender: Any) {
         guard let nombre = nombreTextField.text, !nombre.isEmpty else {
-            mostrarAlerta("Ingresa el nombre de la mascota")
+            Utilidades.mostrarAlerta(en: self, titulo: "Error", mensaje: "Ingresa el nombre de la mascota")
             return
         }
         
@@ -22,24 +22,20 @@ class MascotaVC: UIViewController {
         data.especie = especieTextField.text ?? ""
         data.raza = razaTextField.text ?? ""
         data.sexo = sexoTextField.text ?? ""
+        // Añadimos la captura de la fecha
+        data.fechaNacimiento = fechaNacimientoTextField.text ?? ""
         data.peso = Double(pesoTextField.text ?? "") ?? 0
-        //data.esterilizado = esterilizadoSwitch?.isOn ?? false
-        data.esterilizado = esterilizadoSwitch.isOn  // sin el "?" ahora
+        data.esterilizado = esterilizadoSwitch.isOn
         
-        if let parent = self.parent?.parent as? RegistroMascotaContainerVC {
-            parent.goToNextPage()
+        performSegue(withIdentifier: "irDatosMedicos", sender: self)
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "irDatosMedicos" {
+            let medicosVC = segue.destination as! DatosMedicosVC
+            medicosVC.data = data
         }
     }
     
-    @IBAction func atrasTapped(_ sender: Any) {
-        if let parent = self.parent?.parent as? RegistroMascotaContainerVC {
-            parent.goToPreviousPage()
-        }
-    }
-    
-    func mostrarAlerta(_ mensaje: String) {
-        let alert = UIAlertController(title: "Falta información", message: mensaje, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
-        present(alert, animated: true)
-    }
+
 }

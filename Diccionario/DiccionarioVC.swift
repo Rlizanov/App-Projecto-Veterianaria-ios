@@ -40,7 +40,7 @@ class DiccionarioVC: UIViewController {
     }
     
     
-    func obtenerDatosDeLaAPI(esPerro: Bool) {
+    /*func obtenerDatosDeLaAPI(esPerro: Bool) {
             
             // 1. JSON Simulado (Mock Data) como si viniera de internet
             let jsonSimulado = """
@@ -71,6 +71,8 @@ class DiccionarioVC: UIViewController {
                 }
             ]
             """
+     
+     
             
             // 2. Convertimos el texto a Data
             guard let data = jsonSimulado.data(using: .utf8) else { return }
@@ -90,10 +92,12 @@ class DiccionarioVC: UIViewController {
                 print("Error en el Mock Data: \(error)")
             }
         }
+     
+     */
     
     // Función que hará la conexión HTTP
 
-        /* func obtenerDatosDeLaAPI(esPerro: Bool) {
+        func obtenerDatosDeLaAPI(esPerro: Bool) {
             
             // 1. Elegimos la URL dependiendo de si el usuario quiere perros o gatos
             let urlString = esPerro ? "https://api.thedogapi.com/v1/breeds" : "https://api.thecatapi.com/v1/breeds"
@@ -110,7 +114,7 @@ class DiccionarioVC: UIViewController {
                     // Reemplaza "TU_API_KEY_AQUI" con la llave real que te dieron en su página web
                     request.setValue("live_7mjzatJvbWspbefh5DwsJtLfZ7jRzEZHh2HEJNztfsqAakIZ0vfk2mbdXifcJ0Np", forHTTPHeaderField: "x-api-key")
             
-            let tarea = URLSession.shared.dataTask(with: url) { [weak self] (data, response, error) in
+            let tarea = URLSession.shared.dataTask(with: request) { [weak self] (data, response, error) in
                 
                 // Si no hay internet o falla el servidor, mostramos el error en consola
                 if let error = error {
@@ -152,7 +156,7 @@ class DiccionarioVC: UIViewController {
             tarea.resume()
         }
          
-         */
+         
 }
 
 // MARK: - Configuración de la Tabla

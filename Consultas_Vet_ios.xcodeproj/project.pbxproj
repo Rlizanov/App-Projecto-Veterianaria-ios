@@ -7,22 +7,40 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		B71C1B1C30315A0400520333 /* RegistroMascotaContainerVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B1B30315A0400520333 /* RegistroMascotaContainerVC.swift */; };
 		B71C1B1E30315A2D00520333 /* DuenoVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B1D30315A2D00520333 /* DuenoVC.swift */; };
 		B71C1B2030315A3F00520333 /* MascotaVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B1F30315A3F00520333 /* MascotaVC.swift */; };
 		B71C1B2230315A5000520333 /* DatosMedicosVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B2130315A5000520333 /* DatosMedicosVC.swift */; };
 		B71C1B2430315AF000520333 /* RegistroPacienteData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71C1B2330315AE800520333 /* RegistroPacienteData.swift */; };
+		B78697C53033F2D200CB58AC /* DiccionarioTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697B13033F2D200CB58AC /* DiccionarioTableViewCell.swift */; };
+		B78697C63033F2D200CB58AC /* DiccionarioVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697B23033F2D200CB58AC /* DiccionarioVC.swift */; };
+		B78697C73033F2D200CB58AC /* ListadoMascotasVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697B63033F2D200CB58AC /* ListadoMascotasVC.swift */; };
+		B78697C83033F2D200CB58AC /* MenuCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697B83033F2D200CB58AC /* MenuCollectionViewCell.swift */; };
+		B78697C93033F2D200CB58AC /* MenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697B93033F2D200CB58AC /* MenuViewController.swift */; };
+		B78697CA3033F2D200CB58AC /* RegistrarCitaVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697BA3033F2D200CB58AC /* RegistrarCitaVC.swift */; };
+		B78697CB3033F2D200CB58AC /* RegistroUsuariosVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697BB3033F2D200CB58AC /* RegistroUsuariosVC.swift */; };
+		B78697CC3033F2D200CB58AC /* SalirVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697BC3033F2D200CB58AC /* SalirVC.swift */; };
+		B78697CF3033F2D200CB58AC /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697BF3033F2D200CB58AC /* ViewController.swift */; };
+		B78697DC3033FEC400CB58AC /* ListaCitasVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = B78697DB3033FEC400CB58AC /* ListaCitasVC.swift */; };
 		B7A8E827302D700E00C4F7B9 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = B7A8E826302D700E00C4F7B9 /* FirebaseAuth */; };
 		B7A8E829302D700E00C4F7B9 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = B7A8E828302D700E00C4F7B9 /* FirebaseCore */; };
 		B7A8E82B302D700E00C4F7B9 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = B7A8E82A302D700E00C4F7B9 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		B71C1B1B30315A0400520333 /* RegistroMascotaContainerVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistroMascotaContainerVC.swift; sourceTree = "<group>"; };
 		B71C1B1D30315A2D00520333 /* DuenoVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuenoVC.swift; sourceTree = "<group>"; };
 		B71C1B1F30315A3F00520333 /* MascotaVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MascotaVC.swift; sourceTree = "<group>"; };
 		B71C1B2130315A5000520333 /* DatosMedicosVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DatosMedicosVC.swift; sourceTree = "<group>"; };
 		B71C1B2330315AE800520333 /* RegistroPacienteData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistroPacienteData.swift; sourceTree = "<group>"; };
+		B78697B13033F2D200CB58AC /* DiccionarioTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiccionarioTableViewCell.swift; sourceTree = "<group>"; };
+		B78697B23033F2D200CB58AC /* DiccionarioVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiccionarioVC.swift; sourceTree = "<group>"; };
+		B78697B63033F2D200CB58AC /* ListadoMascotasVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListadoMascotasVC.swift; sourceTree = "<group>"; };
+		B78697B83033F2D200CB58AC /* MenuCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuCollectionViewCell.swift; sourceTree = "<group>"; };
+		B78697B93033F2D200CB58AC /* MenuViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuViewController.swift; sourceTree = "<group>"; };
+		B78697BA3033F2D200CB58AC /* RegistrarCitaVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrarCitaVC.swift; sourceTree = "<group>"; };
+		B78697BB3033F2D200CB58AC /* RegistroUsuariosVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistroUsuariosVC.swift; sourceTree = "<group>"; };
+		B78697BC3033F2D200CB58AC /* SalirVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalirVC.swift; sourceTree = "<group>"; };
+		B78697BF3033F2D200CB58AC /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		B78697DB3033FEC400CB58AC /* ListaCitasVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListaCitasVC.swift; sourceTree = "<group>"; };
 		B7FACDE7302175C50095D120 /* Consultas_Vet_ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Consultas_Vet_ios.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -61,15 +79,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		B71C1B2530315BF700520333 /* RegistroPaciente */ = {
+		B71C1B2530315BF700520333 /* RegistroMascota */ = {
 			isa = PBXGroup;
 			children = (
-				B71C1B1B30315A0400520333 /* RegistroMascotaContainerVC.swift */,
 				B71C1B1F30315A3F00520333 /* MascotaVC.swift */,
 				B71C1B2130315A5000520333 /* DatosMedicosVC.swift */,
 				B71C1B1D30315A2D00520333 /* DuenoVC.swift */,
 			);
-			path = RegistroPaciente;
+			path = RegistroMascota;
 			sourceTree = "<group>";
 		};
 		B71C1B2630315BFF00520333 /* Models */ = {
@@ -80,11 +97,69 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		B78697D53033F70100CB58AC /* RegistrarCita */ = {
+			isa = PBXGroup;
+			children = (
+				B78697BA3033F2D200CB58AC /* RegistrarCitaVC.swift */,
+			);
+			path = RegistrarCita;
+			sourceTree = "<group>";
+		};
+		B78697D63033F84100CB58AC /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				B78697BB3033F2D200CB58AC /* RegistroUsuariosVC.swift */,
+				B78697BC3033F2D200CB58AC /* SalirVC.swift */,
+				B78697BF3033F2D200CB58AC /* ViewController.swift */,
+			);
+			path = Login;
+			sourceTree = "<group>";
+		};
+		B78697D73033F86A00CB58AC /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				B78697B93033F2D200CB58AC /* MenuViewController.swift */,
+				B78697B83033F2D200CB58AC /* MenuCollectionViewCell.swift */,
+			);
+			path = Menu;
+			sourceTree = "<group>";
+		};
+		B78697D83033F88800CB58AC /* Diccionario */ = {
+			isa = PBXGroup;
+			children = (
+				B78697B23033F2D200CB58AC /* DiccionarioVC.swift */,
+				B78697B13033F2D200CB58AC /* DiccionarioTableViewCell.swift */,
+			);
+			path = Diccionario;
+			sourceTree = "<group>";
+		};
+		B78697D93033F98000CB58AC /* Listado Mascotas */ = {
+			isa = PBXGroup;
+			children = (
+				B78697B63033F2D200CB58AC /* ListadoMascotasVC.swift */,
+			);
+			path = "Listado Mascotas";
+			sourceTree = "<group>";
+		};
+		B78697DA3033FE4500CB58AC /* Listado Citas */ = {
+			isa = PBXGroup;
+			children = (
+				B78697DB3033FEC400CB58AC /* ListaCitasVC.swift */,
+			);
+			path = "Listado Citas";
+			sourceTree = "<group>";
+		};
 		B7FACDDE302175C50095D120 = {
 			isa = PBXGroup;
 			children = (
+				B78697DA3033FE4500CB58AC /* Listado Citas */,
+				B78697D93033F98000CB58AC /* Listado Mascotas */,
+				B78697D83033F88800CB58AC /* Diccionario */,
+				B78697D73033F86A00CB58AC /* Menu */,
+				B78697D63033F84100CB58AC /* Login */,
+				B78697D53033F70100CB58AC /* RegistrarCita */,
 				B71C1B2630315BFF00520333 /* Models */,
-				B71C1B2530315BF700520333 /* RegistroPaciente */,
+				B71C1B2530315BF700520333 /* RegistroMascota */,
 				B7FACDE9302175C50095D120 /* Consultas_Vet_ios */,
 				B7FACDE8302175C50095D120 /* Products */,
 			);
@@ -178,11 +253,20 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B78697C53033F2D200CB58AC /* DiccionarioTableViewCell.swift in Sources */,
+				B78697DC3033FEC400CB58AC /* ListaCitasVC.swift in Sources */,
+				B78697C63033F2D200CB58AC /* DiccionarioVC.swift in Sources */,
+				B78697C73033F2D200CB58AC /* ListadoMascotasVC.swift in Sources */,
+				B78697C83033F2D200CB58AC /* MenuCollectionViewCell.swift in Sources */,
+				B78697C93033F2D200CB58AC /* MenuViewController.swift in Sources */,
+				B78697CA3033F2D200CB58AC /* RegistrarCitaVC.swift in Sources */,
+				B78697CB3033F2D200CB58AC /* RegistroUsuariosVC.swift in Sources */,
+				B78697CC3033F2D200CB58AC /* SalirVC.swift in Sources */,
+				B78697CF3033F2D200CB58AC /* ViewController.swift in Sources */,
 				B71C1B1E30315A2D00520333 /* DuenoVC.swift in Sources */,
 				B71C1B2430315AF000520333 /* RegistroPacienteData.swift in Sources */,
 				B71C1B2030315A3F00520333 /* MascotaVC.swift in Sources */,
 				B71C1B2230315A5000520333 /* DatosMedicosVC.swift in Sources */,
-				B71C1B1C30315A0400520333 /* RegistroMascotaContainerVC.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
