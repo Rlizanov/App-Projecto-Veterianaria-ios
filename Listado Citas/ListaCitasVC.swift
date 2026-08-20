@@ -9,6 +9,7 @@ struct CitaModelo {
     let nombreDueno: String
     let motivoCita: String
     let atendido: Bool
+    let fecha: Date?
 }
 
 class ListaCitasVC: UIViewController {
@@ -25,6 +26,9 @@ class ListaCitasVC: UIViewController {
 
         tablaCitas.delegate = self
         tablaCitas.dataSource = self
+        
+        tablaCitas.rowHeight = UITableView.automaticDimension
+        tablaCitas.estimatedRowHeight = 85 // Un valor aproximado para ayudar a iOS a calcular
         
         // Estilo general para la tabla
         tablaCitas.backgroundColor = UIColor.systemGroupedBackground
@@ -62,11 +66,15 @@ class ListaCitasVC: UIViewController {
                 let motivo = datos["motivoCita"] as? String ?? "Sin especificar"
                 let estadoAtendido = datos["atendido"] as? Bool ?? false
                 
+                let fechaFirebase = datos["fecha"] as? Timestamp
+                let fechaReal = fechaFirebase?.dateValue()
+                
                 let nuevaCita = CitaModelo(idDocumento: documento.documentID,
                                            nombreMascota: mascota,
                                            nombreDueno: dueno,
                                            motivoCita: motivo,
-                                           atendido: estadoAtendido)
+                                           atendido: estadoAtendido,
+                                            fecha: fechaReal)
                 
                 self.listaCitas.append(nuevaCita)
             }
@@ -88,31 +96,86 @@ extension ListaCitasVC: UITableViewDelegate, UITableViewDataSource {
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+
+            let celda = tableView.dequeueReusableCell(withIdentifier: "celdaCita", for: indexPath)
+            let cita = listaCitas[indexPath.row]
+            
+            // 1. Formateamos la fecha
+            var textoFecha = "Sin fecha programada"
+            if let fechaCita = cita.fecha {
+                let formateador = DateFormatter()
+                formateador.dateStyle = .medium
+                formateador.timeStyle = .short
+                formateador.locale = Locale(identifier: "es_PE")
+                textoFecha = formateador.string(from: fechaCita)
+            }
+            
+            // --- 2. USAMOS LA NUEVA CONFIGURACIÓN MODERNA DE APPLE ---
+            var configuracion = celda.defaultContentConfiguration()
+            
+            // Configuración del Título (Mascota)
+            configuracion.text = cita.nombreMascota
+            configuracion.textProperties.font = UIFont.boldSystemFont(ofSize: 17)
+            configuracion.textProperties.color = UIColor.systemIndigo
+            
+            // Armamos el texto del subtítulo dependiendo de si fue atendido
+            var textoSecundario = "\(textoFecha)\n Dueño: \(cita.nombreDueno) | Motivo: \(cita.motivoCita)"
+            if cita.atendido {
+                textoSecundario += " (Completada)"
+            }
+            
         
-        // IMPORTANTE: Asegúrate de que el Identifier de tu celda en el Storyboard sea "celdaCita"
-        // y que el Style esté configurado como "Subtitle"
-        let celda = tableView.dequeueReusableCell(withIdentifier: "celdaCita", for: indexPath)
-        let cita = listaCitas[indexPath.row]
-        
-        // Asignación de datos
-        celda.textLabel?.text = cita.nombreMascota
-        celda.detailTextLabel?.text = "Dueño: \(cita.nombreDueno) | Motivo: \(cita.motivoCita)"
-        
-        // --- ESTILOS VISUALES ---
-        celda.textLabel?.font = UIFont.boldSystemFont(ofSize: 17)
-        celda.textLabel?.textColor = UIColor.systemIndigo
-        
-        celda.detailTextLabel?.font = UIFont.systemFont(ofSize: 13)
-        celda.backgroundColor = UIColor.secondarySystemGroupedBackground
-        
-        // Pequeño detalle visual: Cambiamos el color del subtítulo si ya fue atendido
-        if cita.atendido {
-            celda.detailTextLabel?.textColor = UIColor.systemGreen
-            celda.detailTextLabel?.text! += " (Completada)"
-        } else {
-            celda.detailTextLabel?.textColor = UIColor.darkGray
+            configuracion.secondaryText = textoSecundario
+            configuracion.secondaryTextProperties.font = UIFont.systemFont(ofSize: 13)
+                        configuracion.secondaryTextProperties.numberOfLines = 0
+            
+      
+            if cita.atendido {
+                configuracion.secondaryTextProperties.color = UIColor.systemGreen
+            } else {
+                configuracion.secondaryTextProperties.color = UIColor.darkGray
+            }
+            
+
+            celda.contentConfiguration = configuracion
+            celda.backgroundColor = UIColor.secondarySystemGroupedBackground
+            
+            return celda
         }
-        
-        return celda
-    }
+    
+    // MARK: - Acciones al deslizar la celda
+        func tableView(_ tableView: UITableView, trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath) -> UISwipeActionsConfiguration? {
+            
+            let citaSeleccionada = listaCitas[indexPath.row]
+            
+            // Determinamos el nuevo estado opuesto al actual
+            let nuevoEstado = !citaSeleccionada.atendido
+            let tituloBoton = citaSeleccionada.atendido ? "Pendiente" : "Completar"
+            let colorBoton = citaSeleccionada.atendido ? UIColor.systemOrange : UIColor.systemGreen
+            let iconoBoton = citaSeleccionada.atendido ? "arrow.uturn.backward.circle.fill" : "checkmark.circle.fill"
+            
+            let accionCambiarEstado = UIContextualAction(style: .normal, title: tituloBoton) { (action, view, completionHandler) in
+                
+                let db = Firestore.firestore()
+                db.collection("citas").document(citaSeleccionada.idDocumento).updateData([
+                    "atendido": nuevoEstado
+                ]) { error in
+                    
+                    if let error = error {
+                        print("Error al actualizar la cita: \(error.localizedDescription)")
+                        Utilidades.mostrarAlerta(en: self, titulo: "Error", mensaje: "No se pudo actualizar el estado.")
+                        completionHandler(false)
+                    } else {
+                        print("¡Estado de la cita actualizado en Firebase!")
+                        self.leerCitas()
+                        completionHandler(true)
+                    }
+                }
+            }
+            
+            accionCambiarEstado.backgroundColor = colorBoton
+            accionCambiarEstado.image = UIImage(systemName: iconoBoton)
+            
+            return UISwipeActionsConfiguration(actions: [accionCambiarEstado])
+        }
 }

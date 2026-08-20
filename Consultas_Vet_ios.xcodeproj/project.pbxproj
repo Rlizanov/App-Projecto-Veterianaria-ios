@@ -79,14 +79,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		B71C1B2530315BF700520333 /* RegistroMascota */ = {
+		B71C1B2530315BF700520333 /* Registro Mascota */ = {
 			isa = PBXGroup;
 			children = (
 				B71C1B1F30315A3F00520333 /* MascotaVC.swift */,
 				B71C1B2130315A5000520333 /* DatosMedicosVC.swift */,
 				B71C1B1D30315A2D00520333 /* DuenoVC.swift */,
 			);
-			path = RegistroMascota;
+			path = "Registro Mascota";
 			sourceTree = "<group>";
 		};
 		B71C1B2630315BFF00520333 /* Models */ = {
@@ -97,12 +97,12 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
-		B78697D53033F70100CB58AC /* RegistrarCita */ = {
+		B78697D53033F70100CB58AC /* Registrar Cita */ = {
 			isa = PBXGroup;
 			children = (
 				B78697BA3033F2D200CB58AC /* RegistrarCitaVC.swift */,
 			);
-			path = RegistrarCita;
+			path = "Registrar Cita";
 			sourceTree = "<group>";
 		};
 		B78697D63033F84100CB58AC /* Login */ = {
@@ -157,9 +157,9 @@
 				B78697D83033F88800CB58AC /* Diccionario */,
 				B78697D73033F86A00CB58AC /* Menu */,
 				B78697D63033F84100CB58AC /* Login */,
-				B78697D53033F70100CB58AC /* RegistrarCita */,
+				B78697D53033F70100CB58AC /* Registrar Cita */,
 				B71C1B2630315BFF00520333 /* Models */,
-				B71C1B2530315BF700520333 /* RegistroMascota */,
+				B71C1B2530315BF700520333 /* Registro Mascota */,
 				B7FACDE9302175C50095D120 /* Consultas_Vet_ios */,
 				B7FACDE8302175C50095D120 /* Products */,
 			);

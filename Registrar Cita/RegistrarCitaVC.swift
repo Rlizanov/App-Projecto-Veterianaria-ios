@@ -8,13 +8,14 @@ class RegistrarCitaVC: UIViewController {
     @IBOutlet weak var txtNombreDueno: UITextField!
     @IBOutlet weak var txtNombreMascota: UITextField!
 
- 
+    @IBOutlet weak var datePickerCita: UIDatePicker!
     
     // Instancia de la base de datos de Firestore
     let db = Firestore.firestore()
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        datePickerCita.minimumDate = Date()
     }
     
     @IBAction func btnGuardarTocado(_ sender: Any) {
@@ -23,11 +24,12 @@ class RegistrarCitaVC: UIViewController {
         guard let mascota = txtNombreMascota.text, !mascota.isEmpty,
               let dueno = txtNombreDueno.text, !dueno.isEmpty,
               let motivo = txtMotivoCita.text, !motivo.isEmpty else {
-            
-            // Usamos tu utilidad de alertas para unificar el diseño
+      
             Utilidades.mostrarAlerta(en: self, titulo: "Error", mensaje: "Por favor, completa todos los campos de la cita.")
             return
         }
+        
+        let fechaSeleccionada = datePickerCita.date
         
         // 2. Preparamos el diccionario con los datos de la cita (Igual que con los pacientes)
         var datosCita: [String: Any] = [
@@ -35,7 +37,7 @@ class RegistrarCitaVC: UIViewController {
             "nombreDueno": dueno,
             "motivoCita": motivo,
             "atendido": false, // Por defecto, una nueva cita no está atendida
-            "fecha": FieldValue.serverTimestamp() // Guarda la fecha y hora exacta en el servidor de Google
+            "fecha": fechaSeleccionada
         ]
         
         // 3. Le inyectamos el ID del veterinario actual
